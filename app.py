@@ -31,7 +31,9 @@ with requests.get(CSV_URL, timeout=30) as response:
 df = spark.read.csv(_tmp.name, inferSchema=True, header=True)
 
 # ── Hugging Face Inference API ────────────────────────────────────────────────
-HF_API_URL = "https://api-inference.huggingface.co/models/meta-llama/Llama-2-7b-chat-hf"
+# Default a modelo no gated para evitar bloqueos de permisos en cuentas nuevas.
+HF_MODEL_ID = os.getenv("HF_MODEL_ID", "google/flan-t5-base")
+HF_API_URL = f"https://api-inference.huggingface.co/models/{HF_MODEL_ID}"
 
 SYSTEM_PROMPT = (
     "Eres un experto en PySpark. El DataFrame global se llama 'df' y ya existe "
@@ -79,7 +81,10 @@ def generar_codigo_glm(pregunta: str) -> str:
     except requests.exceptions.Timeout:
         return "# ERROR: Tiempo de espera agotado al contactar Hugging Face."
     except requests.exceptions.HTTPError as exc:
-        return f"# ERROR HTTP {exc.response.status_code}: {exc}"
+        return (
+            f"# ERROR HTTP {exc.response.status_code}: {exc} | "
+            f"modelo={HF_MODEL_ID}"
+        )
     except Exception as exc:
         return f"# ERROR inesperado al llamar a la API: {exc}"
 

@@ -181,6 +181,9 @@ Configura los **Secrets** desde la interfaz del Space:
 2. Añade un nuevo secret con nombre `ZAI_API_KEY` y el valor de tu clave
 3. Hugging Face los inyecta automáticamente como variables de entorno en tiempo de ejecución
 
+Opcionalmente puedes agregar `HF_MODEL_ID` para cambiar el modelo de Inference API.
+Por defecto el proyecto usa `google/flan-t5-base` (modelo no gated).
+
 > ⚠️ **Nunca subas el archivo `.env` al repositorio.** El `.gitignore` ya lo excluye.
 
 ---
