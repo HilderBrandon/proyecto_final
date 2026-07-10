@@ -1,3 +1,13 @@
+---
+title: Proyecto Final
+emoji: "🎮"
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_file: app.py
+pinned: false
+---
+
 # 🎮 Análisis de Ventas de Videojuegos con PySpark + GLM
 
 Aplicación interactiva desplegada en **Hugging Face Spaces** que permite hacer preguntas en lenguaje natural sobre el dataset de ventas de videojuegos. El modelo de lenguaje **GLM-4** (Z.ai) genera código PySpark válido en tiempo real, lo ejecuta sobre un Spark DataFrame y muestra el resultado en una interfaz **Gradio**.
